@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  
+  <!-- SEO Meta Tags -->
+  <title>E-commerce Modular - Sua loja online</title>
+  <meta name="description" content="E-commerce modular white label com integração Allon. Interface moderna, responsiva e otimizada para conversão." />
+  <meta name="keywords" content="ecommerce, loja online, white label, allon, marketplace" />
+  <meta name="author" content="E-commerce Modular" />
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="E-commerce Modular - Sua loja online" />
+  <meta property="og:description" content="E-commerce modular white label com integração Allon. Interface moderna, responsiva e otimizada para conversão." />
+  <meta property="og:image" content="/og-image.jpg" />
+  <meta property="og:url" content="https://ecommerce-modular.com" />
+  <meta property="og:site_name" content="E-commerce Modular" />
+  
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:title" content="E-commerce Modular - Sua loja online" />
+  <meta property="twitter:description" content="E-commerce modular white label com integração Allon. Interface moderna, responsiva e otimizada para conversão." />
+  <meta property="twitter:image" content="/twitter-image.jpg" />
+  
+  <!-- PWA Meta Tags -->
+  <meta name="theme-color" content="#3b82f6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="E-commerce" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  
+  <!-- Icons -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.json" />
+  
+  <!-- Preconnect to external domains -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.allon.cloud" />
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- Preload critical resources -->
+  <link rel="preload" href="/src/styles/globals.css" as="style" />
+  
+  <!-- Critical CSS (inline for performance) -->
+  <style>
+    /* Critical CSS para evitar FOUC */
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+    
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: #1e293b;
+      background-color: #f8fafc;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    .dark body {
+      color: #f1f5f9;
+      background-color: #0f172a;
+    }
+    
+    /* Loading inicial */
+    #root {
+      min-height: 100vh;
+    }
+    
+    .initial-loading {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #f8fafc;
+      z-index: 9999;
+    }
+    
+    .dark .initial-loading {
+      background-color: #0f172a;
+    }
+    
+    .loading-spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid #e2e8f0;
+      border-top: 3px solid #3b82f6;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    .dark .loading-spinner {
+      border-color: #334155;
+      border-top-color: #60a5fa;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* Hide loading quando React carrega */
+    .app-loaded .initial-loading {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading inicial -->
+  <div class="initial-loading">
+    <div class="loading-spinner"></div>
+  </div>
+  
+  <!-- React App -->
+  <div id="root"></div>
+  
+  <!-- Scripts -->
+  <script type="module" src="/src/main.jsx"></script>
+  
+  <!-- Google Identity Services -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script>
+    window.__initGoogle = function(clientId){
+      if (!window.google || !window.google.accounts || !window.google.accounts.id) return;
+      try {
+        window.google.accounts.id.initialize({
+          client_id: clientId,
+          auto_select: false,
+          callback: function(response){
+            const event = new CustomEvent('google:credential', { detail: response });
+            window.dispatchEvent(event);
+          }
+        });
+      } catch(e) {
+        console.error('Erro ao inicializar Google Identity', e);
+      }
+    };
+  </script>
+  
+  <!-- Remove loading quando React carrega -->
+  <script>
+    // Detectar quando React carregou
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (mutation.addedNodes.length > 0) {
+          document.body.classList.add('app-loaded');
+          observer.disconnect();
+        }
+      });
+    });
+    
+    observer.observe(document.getElementById('root'), {
+      childList: true,
+      subtree: true
+    });
+    
+    // Fallback: remover loading após 3 segundos
+    setTimeout(() => {
+      document.body.classList.add('app-loaded');
+    }, 3000);
+  </script>
+  
+  <!-- Google Analytics (opcional) -->
+  <!-- 
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'GA_MEASUREMENT_ID');
+  </script>
+  -->
+</body>
+</html>
